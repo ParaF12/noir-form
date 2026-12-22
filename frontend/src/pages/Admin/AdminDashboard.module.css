@@ -1,0 +1,344 @@
+.page {
+  padding-bottom: 80px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+  line-height: 1.1;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.banner {
+  border: 1px solid var(--color-black);
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--color-black);
+  font-weight: 600;
+  background-color: var(--color-white);
+}
+
+.retryBtn {
+  padding: 8px 16px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 1100px) {
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tile {
+  border: 1px solid var(--color-light-gray);
+  background-color: var(--color-white);
+  padding: 24px;
+}
+
+.tileLabel {
+  font-family: var(--font-satoshi);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-dark-gray);
+  line-height: 1.2;
+}
+
+.tileValue {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+  line-height: 1;
+  margin-top: 16px;
+}
+
+.tileSub {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--color-medium-gray);
+  letter-spacing: 0.01em;
+}
+
+.subLink {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  color: var(--color-black);
+  font-weight: 600;
+}
+
+.subLink:hover {
+  opacity: 0.7;
+}
+
+.section {
+  margin-bottom: 56px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.sectionTitle {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-black);
+  margin: 0;
+}
+
+.seeAll {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-black);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.seeAll:hover {
+  opacity: 0.7;
+}
+
+.tableWrap {
+  border: 1px solid var(--color-light-gray);
+  background-color: var(--color-white);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table thead {
+  background-color: var(--color-off-white);
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-light-gray);
+  vertical-align: top;
+}
+
+.table th {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-dark-gray);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.emailLine {
+  font-weight: 600;
+  color: var(--color-black);
+  line-height: 1.2;
+}
+
+.nameLine {
+  font-size: 11px;
+  color: var(--color-medium-gray);
+  margin-top: 2px;
+}
+
+.orderLink {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-black);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.orderLink:hover {
+  opacity: 0.7;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.empty {
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-medium-gray);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--color-light-gray);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-black);
+  background-color: var(--color-off-white);
+}
+
+.badge-pending-payment {
+  background-color: var(--color-off-white);
+  border-color: var(--color-light-gray);
+}
+
+.badge-paid {
+  background-color: var(--color-white);
+  border-color: var(--color-black);
+  color: var(--color-black);
+}
+
+.badge-shipped {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border-color: var(--color-black);
+}
+
+.badge-delivered {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border: 1px dashed var(--color-black);
+}
+
+.badge-cancelled {
+  background-color: var(--color-white);
+  color: var(--color-dark-gray);
+  text-decoration: line-through;
+  border-color: var(--color-light-gray);
+}
+
+.emptyCard {
+  border: 1px solid var(--color-light-gray);
+  background-color: var(--color-white);
+  padding: 40px;
+  text-align: center;
+}
+
+.emptyTitle {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.emptySub {
+  font-size: 12px;
+  color: var(--color-medium-gray);
+  letter-spacing: 0.02em;
+}
+
+.msgList {
+  border: 1px solid var(--color-light-gray);
+  background-color: var(--color-white);
+}
+
+.msgItem {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  gap: 16px;
+  border-bottom: 1px solid var(--color-light-gray);
+}
+
+.msgItem:last-child {
+  border-bottom: none;
+}
+
+.msgRef {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 120px;
+}
+
+.msgBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.msgSender {
+  font-size: 12px;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.msgSender strong {
+  letter-spacing: -0.01em;
+  margin-right: 6px;
+}
+
+.msgEmail {
+  font-size: 11px;
+  color: var(--color-medium-gray);
+}
+
+.msgSubject {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-black);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.msgAction {
+  padding: 8px 16px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}

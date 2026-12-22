@@ -1,0 +1,113 @@
+.loginShell {
+  min-height: 100vh;
+  background-color: var(--color-off-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-light-gray);
+  padding: 40px 32px;
+}
+
+.loginHeader {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.loginWordmark {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-black);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.loginWordmark:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.loginTitle {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  line-height: 1;
+  margin-bottom: 12px;
+  color: var(--color-black);
+}
+
+.loginSubtitle {
+  font-family: var(--font-satoshi);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--color-medium-gray);
+  line-height: 1.5;
+}
+
+.globalError {
+  border: 1px solid var(--color-black);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-weight: 600;
+}
+
+.fieldError {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-black);
+  border-left: 3px solid var(--color-black);
+  padding-left: 10px;
+}
+
+.submitBtn {
+  margin-top: 8px;
+}
+
+.footerRow {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.cancelLink {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-black);
+  font-weight: 500;
+}
+
+.cancelLink:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.credsHint {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--color-medium-gray);
+  text-transform: uppercase;
+}

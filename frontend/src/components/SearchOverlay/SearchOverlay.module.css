@@ -1,0 +1,123 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background-color: rgba(255, 255, 255, 0.98);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+  overflow-y: auto;
+}
+
+.overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.overlay-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 80px 40px;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.overlay-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.close-btn {
+  padding: 8px;
+}
+
+.close-icon {
+  width: 24px;
+  height: 24px;
+  stroke: var(--color-black);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.search-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: var(--color-dark-gray);
+}
+
+.search-input-wrap {
+  position: relative;
+  border-bottom: 1px solid var(--color-black);
+  margin-bottom: 48px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 18px 40px 18px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.search-icon {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  stroke: var(--color-dark-gray);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.results-heading {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  color: var(--color-dark-gray);
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.empty-text {
+  color: var(--color-medium-gray);
+  font-size: 14px;
+}
+
+.placeholder-text {
+  color: var(--color-medium-gray);
+  font-size: 14px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+  .overlay-inner {
+    padding: 40px 20px;
+  }
+  .search-input {
+    font-size: 22px;
+  }
+  .results-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}

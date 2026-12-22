@@ -1,0 +1,123 @@
+.page {
+  padding-bottom: 80px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+  line-height: 1.1;
+}
+
+.topActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.banner {
+  border: 1px solid var(--color-black);
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--color-black);
+  font-weight: 600;
+  background-color: var(--color-white);
+}
+
+.bannerSuccess {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.previewCard {
+  border: 1px solid var(--color-black);
+  background-color: var(--color-white);
+  padding: 18px 22px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.previewLabel {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-dark-gray);
+  font-weight: 500;
+}
+
+.previewValue {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--color-black);
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+
+.previewEm {
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  border: 1px solid var(--color-light-gray);
+  background-color: var(--color-white);
+  padding: 22px;
+}
+
+.cardTitle {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-black);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-light-gray);
+}
+
+.row {
+  margin-bottom: 18px;
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-dark-gray);
+  font-weight: 500;
+  margin-bottom: 8px;
+}

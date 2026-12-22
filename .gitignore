@@ -1,0 +1,21 @@
+# ---- OS / Editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---- Trae / agent workspace ----
+.trae/
+
+# ---- Local PHP & Composer tooling (contains credentials + caches) ----
+.composer/
+.composer-cache/
+.php-certs/
+
+# ---- Env files ----
+.env
+.env.*
+!.env.example
+
+# ---- Logs ----
+*.log

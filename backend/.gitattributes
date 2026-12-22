@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+*.blade.php diff=blade
+*.css diff=css
+*.html diff=html
+*.js diff=javascript
+*.json linguist-detectable=false
+*.md diff=markdown
+*.php diff=php
+*.scss diff=scss
+*.sh eol=lf
+
+/.github export-ignore
+/tests export-ignore
+/artisan linguist-language=PHP
