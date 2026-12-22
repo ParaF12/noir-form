@@ -89,7 +89,7 @@ function App() {
     <CatalogProvider>
       <JournalProvider>
         <CartProvider>
-          <BrowserRouter basename="/design">
+          <BrowserRouter basename="/noir-form">
             <AdminAuthProvider>
               <Routes>
                 <Route element={<PublicChrome overlayActive={overlayActive} onOverlayChange={setOverlayActive} />}>
