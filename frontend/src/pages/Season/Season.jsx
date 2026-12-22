@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Reveal from '../../components/Reveal/Reveal';
-import { apiFetch, STORAGE_BASE_URL } from '../../services/api';
+import { apiFetch, STORAGE_BASE_URL, fetchStaticData, keepImageUrl, shouldPreferStaticData } from '../../services/api';
 import seasonFallbackImg from '../../assets/images/season-fallback.jpg';
 import styles from './Season.module.css';
 
@@ -64,47 +64,56 @@ export default function Season({ onOverlayChange }) {
 
   useEffect(() => {
     let active = true;
+
+    const apply = (seasonsRes, constRes, mapImage) => {
+      if (!active) return;
+      const rawList = (seasonsRes?.data && Array.isArray(seasonsRes.data.data))
+        ? seasonsRes.data.data
+        : (Array.isArray(seasonsRes?.data) ? seasonsRes.data : (Array.isArray(seasonsRes) ? seasonsRes : []));
+      const normalized = rawList.map((s) => ({
+        id: s.id,
+        label: String(s.label || '').toUpperCase(),
+        pieces: Array.isArray(s.pieces)
+          ? s.pieces.map((p) => ({ title: p?.title || '', img: mapImage(p?.img || '') }))
+          : [],
+      }));
+      setSeasons(normalized);
+      setActiveSeasonId(normalized.length > 0 ? normalized[normalized.length - 1].id : null);
+      const hero = constRes?.data?.season?.hero_image;
+      setHeroImgSrc(hero ? mapImage(hero) : FALLBACK_HERO);
+    };
+
     (async () => {
       setLoading(true);
       try {
+        if (shouldPreferStaticData()) {
+          throw new Error('static');
+        }
         const [seasonsRes, constRes] = await Promise.all([
           apiFetch('/seasons?per_page=96'),
           apiFetch('/config/constants'),
         ]);
-        if (!active) return;
-        const rawList = (seasonsRes?.data && Array.isArray(seasonsRes.data.data))
-          ? seasonsRes.data.data
-          : (Array.isArray(seasonsRes?.data) ? seasonsRes.data : (Array.isArray(seasonsRes) ? seasonsRes : []));
-        const normalized = rawList.map((s) => ({
-          id: s.id,
-          label: String(s.label || '').toUpperCase(),
-          pieces: Array.isArray(s.pieces)
-            ? s.pieces.map((p) => ({ title: p?.title || '', img: toAbsoluteImage(p?.img || '') }))
-            : [],
-        }));
-        setSeasons(normalized);
-        if (normalized.length > 0) {
-          const last = normalized[normalized.length - 1];
-          setActiveSeasonId(last.id);
-        } else {
-          setActiveSeasonId(null);
-        }
-        const hero = constRes?.data?.season?.hero_image;
-        if (hero) {
-          setHeroImgSrc(toAbsoluteImage(hero));
-        } else {
-          setHeroImgSrc(FALLBACK_HERO);
-        }
-      } catch (e) {
-        if (active) {
-          setSeasons([]);
-          setActiveSeasonId(null);
-          setHeroImgSrc(FALLBACK_HERO);
+        apply(seasonsRes, constRes, toAbsoluteImage);
+      } catch {
+        // API unreachable (e.g. static hosting) — fall back to the bundled snapshot.
+        try {
+          const [seasonsRes, constRes] = await Promise.all([
+            fetchStaticData('seasons'),
+            fetchStaticData('constants'),
+          ]);
+          apply(seasonsRes, constRes, keepImageUrl);
+        } catch {
+          if (active) {
+            setSeasons([]);
+            setActiveSeasonId(null);
+            setHeroImgSrc(FALLBACK_HERO);
+          }
         }
       } finally {
         if (active) setLoading(false);
       }
     })();
+
     return () => { active = false; };
   }, []);
 

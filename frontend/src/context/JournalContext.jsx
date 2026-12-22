@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { apiFetch, STORAGE_BASE_URL } from '../services/api';
+import { apiFetch, STORAGE_BASE_URL, fetchStaticData, keepImageUrl, shouldPreferStaticData } from '../services/api';
 
 const JournalContext = createContext(null);
 
@@ -21,7 +21,7 @@ function toAbsoluteImageUrl(src) {
   return src;
 }
 
-export function normalizeArticle(raw) {
+export function normalizeArticle(raw, mapImage = toAbsoluteImageUrl) {
   if (!raw) return raw;
   const published = raw.published_at ? new Date(raw.published_at) : new Date();
   const dateStr = isNaN(published.getTime())
@@ -31,7 +31,7 @@ export function normalizeArticle(raw) {
   const authorName = typeof authorRaw === 'object' ? (authorRaw.name || authorRaw.title || 'Editorial Desk') : (authorRaw || 'Editorial Desk');
   const authorTitle = typeof authorRaw === 'object' ? (authorRaw.title || '') : '';
   const authorBio = typeof authorRaw === 'object' ? (authorRaw.bio || '') : '';
-  const authorAvatar = toAbsoluteImageUrl(typeof authorRaw === 'object' ? (authorRaw.avatar || '') : '');
+  const authorAvatar = mapImage(typeof authorRaw === 'object' ? (authorRaw.avatar || '') : '');
   return {
     id: raw.id,
     slug: raw.slug,
@@ -39,8 +39,8 @@ export function normalizeArticle(raw) {
     category: raw.category || 'Editorial',
     date: dateStr,
     featured: !!raw.featured,
-    image: toAbsoluteImageUrl(raw.cover_image || ''),
-    heroImage: toAbsoluteImageUrl(raw.hero_image || raw.cover_image || ''),
+    image: mapImage(raw.cover_image || ''),
+    heroImage: mapImage(raw.hero_image || raw.cover_image || ''),
     excerpt: raw.excerpt || '',
     author: {
       name: authorName,
@@ -71,13 +71,24 @@ export function JournalProvider({ children }) {
     setLoading(true);
     setError(null);
     try {
+      if (shouldPreferStaticData()) {
+        throw new Error('static');
+      }
       const data = await apiFetch('/articles?per_page=48&page=1');
       const items = data?.data ?? data ?? [];
-      const norm = Array.isArray(items) ? items.map(normalizeArticle) : [];
+      const norm = Array.isArray(items) ? items.map((a) => normalizeArticle(a)) : [];
       setArticles(norm);
-    } catch (e) {
-      setError(e?.message || 'Failed to load journal');
-      setArticles([]);
+    } catch {
+      // API unreachable (e.g. static hosting) — fall back to the bundled snapshot.
+      try {
+        const data = await fetchStaticData('articles');
+        const items = data?.data ?? data ?? [];
+        const norm = Array.isArray(items) ? items.map((a) => normalizeArticle(a, keepImageUrl)) : [];
+        setArticles(norm);
+      } catch (e) {
+        setError(e?.message || 'Failed to load journal');
+        setArticles([]);
+      }
     } finally {
       setLoading(false);
     }

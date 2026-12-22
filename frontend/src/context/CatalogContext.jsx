@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect, useState } from 'react';
-import { apiFetch, STORAGE_BASE_URL } from '../services/api';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { apiFetch, STORAGE_BASE_URL, fetchStaticData, keepImageUrl, shouldPreferStaticData } from '../services/api';
 import { categories as defaultCategories, filterOptions as defaultFilterOptions } from '../data/products';
 
 const CatalogContext = createContext(null);
@@ -16,10 +16,10 @@ function toAbsoluteImageUrl(src) {
   return src;
 }
 
-export function normalizeProduct(raw) {
+export function normalizeProduct(raw, mapImage = toAbsoluteImageUrl) {
   if (!raw) return raw;
   const images = Array.isArray(raw.images) && raw.images.length
-    ? raw.images.map(toAbsoluteImageUrl)
+    ? raw.images.map(mapImage)
     : [''];
   const gender = Array.isArray(raw.gender) ? raw.gender : [];
   const sizes = Array.isArray(raw.sizes) ? raw.sizes : ['R', 'M', 'L', 'XL'];
@@ -49,6 +49,7 @@ export function CatalogProvider({ children }) {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const usingStatic = useRef(false);
 
   const categories = defaultCategories;
   const filterOptions = defaultFilterOptions;
@@ -57,6 +58,9 @@ export function CatalogProvider({ children }) {
     setLoading(true);
     setError(null);
     try {
+      if (shouldPreferStaticData()) {
+        throw new Error('static');
+      }
       let data = null;
       try {
         data = await apiFetch('/products?per_page=96&page=1');
@@ -64,11 +68,21 @@ export function CatalogProvider({ children }) {
         data = await apiFetch('/products?per_page=48&page=1');
       }
       const items = data?.data ?? data ?? [];
-      const norm = Array.isArray(items) ? items.map(normalizeProduct) : [];
+      const norm = Array.isArray(items) ? items.map((p) => normalizeProduct(p)) : [];
+      usingStatic.current = false;
       setProducts(norm);
-    } catch (e) {
-      setError(e?.message || 'Failed to load catalog');
-      setProducts([]);
+    } catch {
+      // API unreachable (e.g. static hosting) — fall back to the bundled snapshot.
+      try {
+        const data = await fetchStaticData('products');
+        const items = data?.data ?? data ?? [];
+        const norm = Array.isArray(items) ? items.map((p) => normalizeProduct(p, keepImageUrl)) : [];
+        usingStatic.current = true;
+        setProducts(norm);
+      } catch (e) {
+        setError(e?.message || 'Failed to load catalog');
+        setProducts([]);
+      }
     } finally {
       setLoading(false);
     }
@@ -76,7 +90,9 @@ export function CatalogProvider({ children }) {
 
   useEffect(() => {
     load();
-    const id = setInterval(load, 45000);
+    const id = setInterval(() => {
+      if (!usingStatic.current) load();
+    }, 45000);
     return () => clearInterval(id);
   }, []);
 

@@ -6,6 +6,55 @@ const BASE_URL =
 export const API_BASE_URL = BASE_URL.replace(/\/$/, '');
 export const STORAGE_BASE_URL = API_BASE_URL.replace(/\/api$/, '') + '/storage';
 
+export const BASE_PATH =
+  (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '/';
+
+function isLoopbackHost(hostname) {
+  return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]' || hostname === '::1';
+}
+
+// The bundled API URL points at a machine-local server. On GitHub Pages that
+// server does not exist, so load the snapshot in `public/data` immediately.
+export function shouldPreferStaticData() {
+  if (typeof window === 'undefined') return false;
+  let apiHost = '';
+  try {
+    apiHost = new URL(API_BASE_URL).hostname;
+  } catch {
+    return false;
+  }
+  return isLoopbackHost(apiHost) && !isLoopbackHost(window.location.hostname);
+}
+
+function rewriteAssetUrl(value) {
+  if (typeof value !== 'string' || !value) return value;
+  const base = BASE_PATH.endsWith('/') ? BASE_PATH : `${BASE_PATH}/`;
+  return value.replace(/^(?:https?:\/\/[^/]+)?\/storage\//i, base);
+}
+
+function rewriteAssets(value) {
+  if (typeof value === 'string') return rewriteAssetUrl(value);
+  if (Array.isArray(value)) return value.map(rewriteAssets);
+  if (value && typeof value === 'object') {
+    const out = {};
+    for (const key of Object.keys(value)) out[key] = rewriteAssets(value[key]);
+    return out;
+  }
+  return value;
+}
+
+// Load a bundled data snapshot from `public/data`. Used when the API is
+// unreachable (e.g. static hosting) so the site still renders. Backend
+// `/storage/...` image paths are rewritten to the site's own bundled assets.
+export async function fetchStaticData(name) {
+  const res = await fetch(`${BASE_PATH}data/${name}.json`, { cache: 'no-store' });
+  if (!res.ok) throw new ApiError(`HTTP ${res.status}`, { status: res.status });
+  return rewriteAssets(await res.json());
+}
+
+// Image mapper for snapshot data whose paths are already site-relative.
+export const keepImageUrl = (src) => src;
+
 function getToken() {
   if (typeof localStorage === 'undefined') return null;
   return localStorage.getItem(TOKEN_KEY) || null;
