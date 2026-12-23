@@ -13,6 +13,8 @@ return [
         'http://127.0.0.1:5174',
         'http://localhost:5175',
         'http://127.0.0.1:5175',
+        'https://paraf12.github.io',
+        env('FRONTEND_URL'),
         env('APP_URL'),
     ],
 
